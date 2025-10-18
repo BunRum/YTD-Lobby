@@ -1,3 +1,3 @@
-import { serverCore } from "universal";
+import {serverCore} from "universal";
 
 serverCore.Initialize();

@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "build": "rbxtsc",
-    "watch": "rbxtsc -w"
+    "watch": "rbxtsc -w",
+    "ioserve": "npx io-serve",
+    "serve": "rojo serve",
+    "both": "npm-run-all --parallel watch ioserve serve"
   },
   "keywords": [],
   "author": "",
@@ -15,11 +18,15 @@
     "@rbxts/compiler-types": "3.0.0-types.0",
     "@rbxts/types": "^1.0.886",
     "roblox-ts": "^3.0.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@yuri/universal": "workspace:*",
+    "io-serve": "^1.1.2",
+    "npm-run-all": "^4.1.5"
   },
   "dependencies": {
     "@rbxts/altmake": "^0.1.5",
     "@rbxts/services": "^1.5.5",
-    "@rbxts/signal": "^1.1.1"
+    "@rbxts/signal": "^1.1.1",
+    "@rbxts/net": "^3.0.10"
   }
 }

@@ -14,7 +14,7 @@
 		"moduleDetection": "force",
 		"strict": true,
 		"target": "ESNext",
-		"typeRoots": ["node_modules/@rbxts", "../Yuri-Tower-Defense-Universal/out"],
+		"typeRoots": ["node_modules/@rbxts", "node_modules/@yuri"],
 		"rootDir": "src",
 		"outDir": "out",
 		"baseUrl": "src",
