@@ -1,61 +1,74 @@
 {
-  "name": "lobby",
-  "globIgnorePaths": [
-    "**/package.json",
-    "**/tsconfig.json"
-  ],
-  "tree": {
-    "$className": "DataModel",
-    "ServerScriptService": {
-      "$className": "ServerScriptService",
-      "TS": {
-        "$path": "out/server"
-      }
-    },
-    "ReplicatedStorage": {
-      "$className": "ReplicatedStorage",
-      "rbxts_include": {
-        "$path": "include",
-        "node_modules": {
-          "$className": "Folder",
-          "@rbxts": {
-            "$path": "node_modules/@rbxts"
-          },
-          "@yuri": {
-            "$path": "node_modules/@yuri"
-          }
-        }
-      },
-      "TS": {
-        "$path": "out/shared"
-      }
-    },
-    "StarterPlayer": {
-      "$className": "StarterPlayer",
-      "StarterPlayerScripts": {
-        "$className": "StarterPlayerScripts",
-        "TS": {
-          "$path": "out/client"
-        }
-      }
-    },
-    "Workspace": {
-      "$className": "Workspace",
-      "$properties": {
-        "FilteringEnabled": true
-      }
-    },
-    "HttpService": {
-      "$className": "HttpService",
-      "$properties": {
-        "HttpEnabled": true
-      }
-    },
-    "SoundService": {
-      "$className": "SoundService",
-      "$properties": {
-        "RespectFilteringEnabled": true
-      }
-    }
-  }
+	"name": "Lobby",
+	"globIgnorePaths": ["**/package.json", "**/tsconfig.json", "**/node_modules"],
+	"tree": {
+		"$className": "DataModel",
+		"ServerScriptService": {
+			"$className": "ServerScriptService",
+			"TS": {
+				"$path": "out/server"
+			}
+		},
+		"ReplicatedFirst": {
+			"main": {
+				"$path": "out/client/Main"
+			}
+		},
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+			"specs": {
+				"$path": "out/specs"
+			},
+			"rbxts_include": {
+				"$path": "include",
+				"node_modules": {
+					"$className": "Folder",
+					"@rbxts": {
+						"$path": "node_modules/@rbxts"
+					},
+					"@yuri": {
+						"$className": "Folder",
+						"$path": "node_modules/@yuri"
+					}
+				}
+			},
+			"TS": {
+				"$path": "out/shared"
+			}
+		},
+		"StarterPlayer": {
+			"$className": "StarterPlayer",
+
+			"StarterCharacterScripts": {
+				"$className": "StarterCharacterScripts",
+				"TS": {
+					"$path": "out/client/StarterCharacter"
+				}
+			},
+			"StarterPlayerScripts": {
+				"$className": "StarterPlayerScripts",
+				"TS": {
+					"$path": "out/client/StarterPlayer"
+				}
+			}
+		},
+		"Workspace": {
+			"$className": "Workspace",
+			"$properties": {
+				"FilteringEnabled": true
+			}
+		},
+		"HttpService": {
+			"$className": "HttpService",
+			"$properties": {
+				"HttpEnabled": true
+			}
+		},
+		"SoundService": {
+			"$className": "SoundService",
+			"$properties": {
+				"RespectFilteringEnabled": true
+			}
+		}
+	}
 }

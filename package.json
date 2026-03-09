@@ -7,26 +7,44 @@
     "build": "rbxtsc",
     "watch": "rbxtsc -w",
     "ioserve": "npx io-serve",
-    "serve": "rojo serve",
-    "both": "npm-run-all --parallel watch ioserve serve"
+    "serve": "rojo serve --port 4000",
+    "all": "npm-run-all --parallel watch serve"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "packageManager": "pnpm@10.17.1",
   "devDependencies": {
     "@rbxts/compiler-types": "3.0.0-types.0",
-    "@rbxts/types": "^1.0.886",
-    "roblox-ts": "^3.0.0",
-    "typescript": "^5.9.3",
+    "@rbxts/services": "^1.6.0",
+    "@rbxts/types": "^1.0.896",
+    "@yuri/types": "workspace:*",
     "@yuri/universal": "workspace:*",
-    "io-serve": "^1.1.2",
-    "npm-run-all": "^4.1.5"
+    "@yuri/zircon": "workspace:*",
+    "io-serve": "1.1.2",
+    "roblox-ts": "^3.0.0",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "@rbxts/altmake": "^0.1.5",
-    "@rbxts/services": "^1.5.5",
-    "@rbxts/signal": "^1.1.1",
-    "@rbxts/net": "^3.0.10"
+    "@rbxts/array-utils": "^1.0.2",
+    "@rbxts/viewportmodel": "^1.0.2",
+    "@rbxts/net": "^3.0.10",
+    "@rbxts/object-utils": "^1.0.4",
+    "npm-run-all": "^4.1.5",
+    "prettier": "^3.7.4",
+    "@rbxts/zest": "^0.1.0",
+    
+    "@rbxts/flipper": "latest",
+    "@rbxts/log": "latest",
+    "@rbxts/maid": "latest",
+    "@rbxts/message-templates": "latest",
+    "@rbxts/roact": "latest",
+    "@rbxts/roact-hooks": "latest",
+    "@rbxts/roact-rodux": "latest",
+    "@rbxts/rodux": "latest",
+    "@rbxts/rust-classes": "latest",
+    "@rbxts/services": "latest",
+    "@rbxts/signal": "latest",
+    "@rbxts/snapdragon": "latest",
+    "@rbxts/string-utils": "latest",
+    "@rbxts/t": "latest",
+    "@rbxts/zirconium": "latest"
   }
 }

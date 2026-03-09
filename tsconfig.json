@@ -1,24 +1,21 @@
 {
+	"extends": "../../tsconfig.json",
 	"compilerOptions": {
-		"allowSyntheticDefaultImports": true,
-		"downlevelIteration": true,
-		"jsx": "react",
-		"jsxFactory": "React.createElement",
-		"jsxFragmentFactory": "React.Fragment",
-		"module": "commonjs",
-		"moduleResolution": "Node",
-		"noLib": true,
-		"resolveJsonModule": true,
-		"experimentalDecorators": true,
-		"forceConsistentCasingInFileNames": true,
-		"moduleDetection": "force",
-		"strict": true,
-		"target": "ESNext",
+		"rootDir": "./src",
+		"outDir": "./out",
+		"baseUrl": ".",
 		"typeRoots": ["node_modules/@rbxts", "node_modules/@yuri"],
-		"rootDir": "src",
-		"outDir": "out",
-		"baseUrl": "src",
-		"incremental": true,
-		"tsBuildInfoFile": "out/tsconfig.tsbuildinfo"
-	}
+		"types": ["types"],
+
+		"tsBuildInfoFile": "./out/tsconfig.tsbuildinfo",
+		"preserveSymlinks": true,
+		"noImplicitAny": true,
+		"paths": {
+			"*": ["./src/*"],
+			"@rbxts/*": ["./node_modules/@rbxts/*"],
+			"@yuri/universal": ["./node_modules/@yuri/universal"],
+		},
+	},
+	"exclude": ["node_modules"],
+	"include": ["src", "types/**/*.d.ts", "../types/src/index.d.ts"],
 }
