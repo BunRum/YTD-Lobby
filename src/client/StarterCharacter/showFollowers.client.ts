@@ -1,7 +1,5 @@
-import Object from "@rbxts/object-utils";
-import { CharacterClass, clientCore, Services } from "@yuri/universal";
+import { CharacterClass, Services } from "@yuri/universal";
 import { RunService, Workspace } from "@rbxts/services";
-import { Make } from "@rbxts/altmake/out";
 
 const saveService = Services.Get("save");
 const playerService = Services.Get("player");

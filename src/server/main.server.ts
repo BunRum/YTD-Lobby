@@ -1,4 +1,10 @@
-import { serverCore } from "universal";
-import { ZirconServer, ZirconConfigurationBuilder } from "@yuri/zircon";
+import { UpdateConfig, YuriApi } from "@yuri/universal";
+import { ZirconConfigurationBuilder, ZirconDefaultGroup } from "@yuri/zircon";
+import { refreshCommandFunc } from "./ZirconCommands";
 
-serverCore.Initialize();
+const newConfig = new ZirconConfigurationBuilder()
+	.AddFunction(refreshCommandFunc, [ZirconDefaultGroup.Creator])
+
+UpdateConfig(newConfig);
+
+YuriApi.Core.Server.Initialize();

@@ -29,6 +29,9 @@
 					"@yuri": {
 						"$className": "Folder",
 						"$path": "node_modules/@yuri"
+					},
+					"@rbxts-js": {
+						"$path": "C:/Users/melody/Documents/Programming/Roblox/YuriTD/node_modules/@rbxts-js"
 					}
 				}
 			},

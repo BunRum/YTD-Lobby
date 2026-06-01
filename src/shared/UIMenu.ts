@@ -1,6 +1,6 @@
 import { TweenService } from "@rbxts/services";
 import Signal from "@rbxts/signal";
-import { utilities } from "@yuri/universal";
+import Log from "@rbxts/log";
 
 interface Menus {
 	Units: UnitsDisplayUI;
@@ -14,13 +14,13 @@ type MenuUIObject = ScreenGui & {
 	};
 };
 
-type MenuKeys = keyof Menus;
-type MenuKeyToValue<MK extends MenuKeys> = Menus[MK];
+export type MenuKeys = keyof Menus;
+export type MenuKeyToValue<MK extends MenuKeys> = Menus[MK];
 
-type MenuValues = {
+export type MenuValues = {
 	[K in MenuKeys]: MenuKeyToValue<K>;
 }[MenuKeys];
-
+	
 type MenuKeyFromValue<V> = {
 	[K in MenuKeys]: Menus[K] extends V ? K : never;
 }[MenuKeys];
@@ -87,7 +87,7 @@ export abstract class UIMenu<MK extends MenuKeys> {
 	isOpened: boolean = false;
 	isClosed: boolean = true;
 
-	protected log!: (...args: unknown[]) => void;
+	protected Log!: (template: string, ...args: unknown[]) => void;
 
 	constructor(
 		protected Menu: MenuKeyToValue<MK>,
@@ -96,15 +96,13 @@ export abstract class UIMenu<MK extends MenuKeys> {
 		Menu.Enabled = false;
 		this.setupLogger();
 	}
-	
+
 	private setupLogger() {
-		
-		const loggerLogic = (...args: unknown[]) => {
-			if (utilities.isDebug)
-			print(`[UIMenu:${this.Name}]`, ...args);
-		}
-		
-		this.log = loggerLogic;
+		const loggerLogic = (template: string, ...args: unknown[]) => {
+			Log.Info(`[UIMenu:${this.Name}] ${template}`, ...args);
+		};
+
+		this.Log = loggerLogic;
 	}
 
 	public Initialize(): void {
@@ -117,6 +115,7 @@ export abstract class UIMenu<MK extends MenuKeys> {
 		this.handleWiring?.();
 		this.onInitialize?.();
 		this.startHandlers?.();
+		this.Render?.(); // for
 	}
 
 	protected onInitialize?(): void;
@@ -188,4 +187,6 @@ export abstract class UIMenu<MK extends MenuKeys> {
 	protected getWiring?(): wiringData;
 
 	protected handleWiring() {}
+
+	protected Render?(): void;
 }

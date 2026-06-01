@@ -1,21 +1,31 @@
 {
-	"extends": "../../tsconfig.json",
 	"compilerOptions": {
+		"noLib": true,
+		"strict": true,
+		"module": "CommonJS",
+		"moduleDetection": "force",
+		"moduleResolution": "node",
+		"allowSyntheticDefaultImports": true,
+		"preserveSymlinks": true,
+
+		"jsx": "react",
+		"jsxFactory": "React.createElement",
+		"jsxFragmentFactory": "React.Fragment",
+
 		"rootDir": "./src",
 		"outDir": "./out",
 		"baseUrl": ".",
-		"typeRoots": ["node_modules/@rbxts", "node_modules/@yuri"],
-		"types": ["types"],
+		"typeRoots": ["node_modules/@rbxts", "../../packages/types/src", "node_modules/@yuri"],
 
+		"incremental": true,
 		"tsBuildInfoFile": "./out/tsconfig.tsbuildinfo",
-		"preserveSymlinks": true,
-		"noImplicitAny": true,
+
 		"paths": {
 			"*": ["./src/*"],
 			"@rbxts/*": ["./node_modules/@rbxts/*"],
 			"@yuri/universal": ["./node_modules/@yuri/universal"],
+			"@yuri/zircon": ["./node_modules/@yuri/zircon"],
+			"Components/*": ["./src/shared/UIComponents/*"],
 		},
 	},
-	"exclude": ["node_modules"],
-	"include": ["src", "types/**/*.d.ts", "../types/src/index.d.ts"],
 }
