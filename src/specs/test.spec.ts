@@ -1,7 +1,7 @@
 // import { Make } from "@rbxts/altmake/out";
 // import Object from "@rbxts/object-utils";
 // import { StarterGui } from "@rbxts/services";
-// import { describe, expect, it } from "@rbxts/zest/src";
+// import { describe, expect, it } from "@rbxts/zest";
 // import { Services } from "@yuri/universal";
 
 // type Rates = Array<[Unit.Rarity, number]>;

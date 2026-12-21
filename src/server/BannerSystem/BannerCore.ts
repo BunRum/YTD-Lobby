@@ -10,6 +10,7 @@ import {
 	BANNER_KEY,
 	type GlobalData,
 	type BannerClaimMessage,
+	ActiveBanner,
 } from "./BannerShared";
 import { BannerWriter } from "./BannerWriter";
 
@@ -19,7 +20,7 @@ export class BannerCore {
 	BannerUpdate?: RBXScriptConnection;
 	BannerClaim?: RBXScriptConnection;
 	ServerPing?: RBXScriptConnection;
-	cachedBanners?: BannerType[];
+	cachedBanners: ActiveBanner[] = [];
 
 	Start() {
 		this.onStart();
@@ -38,9 +39,9 @@ export class BannerCore {
 			this.Subscribe();
 		}
 
-		LobbyRemotes.Server.Get("RequstBanners").SetCallback((Player) => {
+		LobbyRemotes.Server.Get("RequestBanners").SetCallback((Player) => {
 			return this.cachedBanners;
-		})
+		});
 	}
 
 	Unsubscribe() {
@@ -56,48 +57,53 @@ export class BannerCore {
 	Subscribe() {
 		if (!this.isWriter) {
 			if (this.BannerUpdate === undefined)
-				pcall(() => {
+				try {
 					this.BannerUpdate = MessagingService.SubscribeAsync(BANNER_TOPIC, (msg) =>
-						this.updateBanners(msg.Data as BannerType[]),
+						this.updateBannersWith(msg.Data as ActiveBanner[]),
 					);
-				});
+				} catch (e) {}
 
 			if (this.BannerClaim === undefined)
-				pcall(() => {
+				try {
 					this.BannerClaim = MessagingService.SubscribeAsync(BANNER_CLAIM_TOPIC, (msg) => {
 						const msgData = msg.Data as BannerClaimMessage;
 						if (msgData.chosenJobId === game.JobId) this.tryClaim();
 					});
-				});
+				} catch (e) {}
 
 			if (this.ServerPing === undefined)
-				pcall(() => {
+				try {
 					this.ServerPing = MessagingService.SubscribeAsync(SERVER_PING_TOPIC, (msg) => {
 						const pingData = msg.Data as PingRequest;
-						pcall(() => {
+						try {
 							MessagingService.PublishAsync(pingData.PongTopic, { JobId: game.JobId } as PongResponse);
-						});
+						} catch (e) {}
 					});
-				});
+				} catch (e) {}
 		}
 	}
 
-	updateBanners(Banners: BannerType[]) {
+	updateBannersWith(Banners: ActiveBanner[]) {
 		this.cachedBanners = Banners;
 		this.SendToClients(Banners);
 	}
 
-	LoadInitialState() {
-		const [success, data] = pcall(() => BANNER_STORE.GetAsync(BANNER_KEY));
+	private LoadInitialState(): ActiveBanner[] {
+		try {
+			const [data, info] = BANNER_STORE.GetAsync<GlobalData>(BANNER_KEY);
+			if (data) {
+				const banners = data.Banners;
+				this.updateBannersWith(banners);
+				return banners;
+			}
+		} catch (e) {}
 
-		if (success && data) {
-			this.SendToClients((data as GlobalData).Banners);
-		}
+		return [];
 	}
 
 	tryClaim() {
-		const [success, result, info] = pcall(() =>
-			BANNER_STORE.UpdateAsync(BANNER_KEY, (oldValue) => {
+		try {
+			const [result, info] = BANNER_STORE.UpdateAsync(BANNER_KEY, (oldValue) => {
 				const current = oldValue as GlobalData | undefined;
 
 				if (!current) {
@@ -117,33 +123,39 @@ export class BannerCore {
 				}
 
 				return $tuple(current);
-			}),
-		);
+			});
 
-		if (!success) {
-			warn(result);
-			return;
-		}
+			const data = result as GlobalData;
 
-		const data = result as GlobalData;
-
-		if (data.writerJobId === game.JobId) {
-			this.BecomeWriter();
+			if (data.writerJobId === game.JobId) {
+				this.BecomeWriter();
+			}
+		} catch (e) {
+			warn(e);
 		}
 	}
 
 	BecomeWriter() {
 		if (this.isWriter) return;
+
 		this.isWriter = true;
 		this.Unsubscribe();
-		this.Writer = new BannerWriter(this);
-		this.Writer.onPublish.Connect((bannerPayload) => this.updateBanners(bannerPayload))
+
+		const banners = this.LoadInitialState();
+
+		this.Writer = new BannerWriter(this, banners);
+
+		this.Writer.onPublish.Connect((payload) => this.updateBannersWith(payload));
+
+		if (banners.size() === 0) {
+			this.Writer.PublishRandomBanner();
+		}
 	}
 
-	SendToClients(bannerPayload: BannerType[]) {
+	SendToClients(bannerPayload: ActiveBanner[]) {
 		LobbyRemotes.Server.Get("BannerUpdate").SendToAllPlayers(bannerPayload);
 	}
-	
+
 	LoseLeadership() {
 		this.Writer?.Destroy();
 		this.Writer = undefined;
@@ -151,5 +163,9 @@ export class BannerCore {
 
 		this.LoadInitialState();
 		this.Subscribe();
+	}
+
+	getActiveBanner(BannerId: string) {
+		return this.cachedBanners.find(B => B.BannerId === BannerId);
 	}
 }

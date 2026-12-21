@@ -1,5 +1,5 @@
 import { ReplicatedStorage } from "@rbxts/services";
-import { Storybook } from "@rbxts/ui-labs/src";
+import { Storybook } from "@rbxts/ui-labs";
 
 const defaultRoot = ReplicatedStorage.FindFirstChild("TS")?.FindFirstChild("Storybooks")?.FindFirstChild("Default")!;
 const MenuRoots = ReplicatedStorage.FindFirstChild("TS")?.FindFirstChild("Storybooks")?.FindFirstChild("Menus")!;

@@ -1,5 +1,5 @@
 import { RunService, ReplicatedStorage, ServerScriptService } from "@rbxts/services";
-import { Suite } from "@rbxts/zest/src";
+import { Suite } from "@rbxts/zest";
 
 if (RunService.IsStudio()) {
 	const specModules = [

@@ -1,252 +1,236 @@
-import { Make } from "@rbxts/altmake/out";
-import { RunService, Workspace } from "@rbxts/services";
-import { findUnit, Mappings, Services, utilities } from "@yuri/universal";
-import { registerMenu, UIMenu } from "shared/UIMenu";
-import { Janitor } from "@rbxts/janitor";
+// import { Make } from "@rbxts/altmake/out";
+// import { RunService, Workspace } from "@rbxts/services";
+// import { findUnit, Mappings, Services, utilities } from "@yuri/universal";
+// import { registerMenu, UIMenu } from "shared/UIMenu";
+// import { Janitor } from "@rbxts/janitor";
 
-const UIService = Services.Get("ui");
-const saveService = Services.Get("save");
-const unitService = Services.Get("unit");
 
-class unitListManager extends UIMenu<"Units"> {
-	uniqueIdToButton = new Map<number, GuiButton>();
-	buttonToUniqueId = new Map<GuiButton, number>();
-	uniqueIdToSaved = new Map<number, UnitSaveDataType>();
 
-	selectedUnit?: number;
-	// unitViewport?: ViewportFrame;
+// class unitListManager extends UIMenu<"Units"> {
+// 	uniqueIdToButton = new Map<number, GuiButton>();
+// 	buttonToUniqueId = new Map<GuiButton, number>();
+// 	uniqueIdToSaved = new Map<number, UnitSaveDataType>();
 
-	previewTrash = new Janitor();
+// 	selectedUnit?: number;
+// 	// unitViewport?: ViewportFrame;
 
-	protected onInitialize() {
-		print("initialized");
-		this.Refresh();
-	}
+// 	previewTrash = new Janitor();
 
-	private getUnits() {
-		const Units = saveService.Client().getData().Units;
-		const sorted = Units.sort(
-			(a, b) => unitService.getRawUnit(a.unitId).Rarity > unitService.getRawUnit(b.unitId).Rarity,
-		);
-		return sorted;
-	}
+// 	protected onInitialize() {
+// 		print("initialized");
+// 		this.Refresh();
+// 	}
 
-	private getUnitListObject() {
-		return this.Menu.CanvasGroup.Units.List;
-	}
 
-	private clearUnitList() {
-		for (const child of this.getUnitListObject().GetChildren()) {
-			if (child.IsA("ImageButton")) {
-				child.Destroy();
-			}
-		}
-	}
 
-	private getUnitViewer() {
-		return this.Menu.CanvasGroup.unitPreview;
-	}
 
-	private clearUnitViewer() {
-		this.getUnitViewer()
-			.Preview.GetChildren()
-			.forEach((C) => C.Destroy());
-	}
 
-	private Refresh() {
-		const Units = this.getUnits();
-		this.buttonToUniqueId.clear();
-		this.uniqueIdToButton.clear();
-		this.uniqueIdToSaved.clear();
-		this.clearUnitList();
+// 	private clearUnitList() {
+// 		for (const child of this.getUnitListObject().GetChildren()) {
+// 			if (child.IsA("ImageButton")) {
+// 				child.Destroy();
+// 			}
+// 		}
+// 	}
 
-		Units.forEach((U) => {
-			const unitFrame = UIService.createUnitFrame(U);
-			if (!unitFrame) throw "error occured";
 
-			const unitButton = Make("ImageButton", {
-				Image: "",
-				Transparency: 1,
-				Parent: this.getUnitListObject(),
-			});
 
-			unitFrame.Parent = unitButton;
+// 	private clearUnitViewer() {
+// 		this.getUnitViewer()
+// 			.Preview.GetChildren()
+// 			.forEach((C) => C.Destroy());
+// 	}
 
-			this.uniqueIdToSaved.set(U.uniqueId, U);
+// 	private Refresh() {
+// 		const Units = this.getUnits();
+// 		this.buttonToUniqueId.clear();
+// 		this.uniqueIdToButton.clear();
+// 		this.uniqueIdToSaved.clear();
+// 		this.clearUnitList();
 
-			this.Log(`Refresh - setting ${U.uniqueId} to `, U);
+// 		Units.forEach((U) => {
+// 			const unitFrame = UIService.createUnitFrame(U);
+// 			if (!unitFrame) throw "error occured";
 
-			this.handleUnitButton(unitButton, U.uniqueId);
-		});
-	}
+// 			const unitButton = Make("ImageButton", {
+// 				Image: "",
+// 				Transparency: 1,
+// 				Parent: this.getUnitListObject(),
+// 			});
 
-	handleUnitButton(unitButton: GuiButton, uniqueId: number) {
-		this.uniqueIdToButton.set(uniqueId, unitButton);
-		this.buttonToUniqueId.set(unitButton, uniqueId);
-		unitButton.Activated.Connect(() => this.selectUnit(uniqueId));
-	}
+// 			unitFrame.Parent = unitButton;
 
-	selectUnit(uniqueId: number) {
-		this.selectedUnit = uniqueId;
-		this.Log("selectUnit", uniqueId);
-		this.onSelect();
-	}
+// 			this.uniqueIdToSaved.set(U.uniqueId, U);
 
-	onSelect() {
-		if (this.selectedUnit === undefined) return;
+// 			this.Log(`Refresh - setting ${U.uniqueId} to `, U);
 
-		const data = this.uniqueIdToSaved.get(this.selectedUnit);
-		this.Log(`data for ${this.selectedUnit}`, data);
-		if (!data) {
-			this.Log(`data for selected unit not found, uniqueId: ${this.selectedUnit}`);
-			return;
-		}
+// 			this.handleUnitButton(unitButton, U.uniqueId);
+// 		});
+// 	}
 
-		const selectedUnit_unitId = data.unitId;
+// 	handleUnitButton(unitButton: GuiButton, uniqueId: number) {
+// 		this.uniqueIdToButton.set(uniqueId, unitButton);
+// 		this.buttonToUniqueId.set(unitButton, uniqueId);
+// 		unitButton.Activated.Connect(() => this.selectUnit(uniqueId));
+// 	}
 
-		const databaseSelection = findUnit(selectedUnit_unitId);
-		if (!databaseSelection) {
-			this.Log("onSelect - error: no database entry found for unitId", selectedUnit_unitId);
-			return;
-		}
 
-		this.Log("onSelect - displaying unit viewer for", databaseSelection.Name, `(unitId: ${selectedUnit_unitId})`);
 
-		this.getUnitViewer().Header.unitName.Text = databaseSelection.Name;
-		this.getUnitViewer().Header.rarityName.Text = Mappings.rarityNames[databaseSelection.Rarity];
+// 	onSelect() {
+// 		if (this.selectedUnit === undefined) return;
 
-		const unitViewport = UIService.createUnitViewport(selectedUnit_unitId);
-		this.handlePreview(unitViewport);
+// 		const data = this.uniqueIdToSaved.get(this.selectedUnit);
+// 		this.Log(`data for ${this.selectedUnit}`, data);
+// 		if (!data) {
+// 			this.Log(`data for selected unit not found, uniqueId: ${this.selectedUnit}`);
+// 			return;
+// 		}
 
-		this.previewTrash.Add(unitViewport, "Destroy");
+// 		const selectedUnit_unitId = data.unitId;
 
-		this.Log("onSelect - unit viewer populated");
-	}
+// 		const databaseSelection = findUnit(selectedUnit_unitId);
+// 		if (!databaseSelection) {
+// 			this.Log("onSelect - error: no database entry found for unitId", selectedUnit_unitId);
+// 			return;
+// 		}
 
-	handlePreview(unitViewport: ViewportFrame) {
-		this.previewTrash.Cleanup();
+// 		this.Log("onSelect - displaying unit viewer for", databaseSelection.Name, `(unitId: ${selectedUnit_unitId})`);
 
-		const viewportCamera = unitViewport.CurrentCamera!;
-		const worldModel = unitViewport.FindFirstChildOfClass("WorldModel")!;
-		viewportCamera.FieldOfView = 90;
-		unitViewport.Parent = this.getUnitViewer().Preview;
+// 		this.getUnitViewer().Header.unitName.Text = databaseSelection.Name;
+// 		this.getUnitViewer().Header.rarityName.Text = Mappings.rarityNames[databaseSelection.Rarity];
 
-		const unitModel = worldModel.FindFirstChildOfClass("Model") as Character;
-		const NeckMotor = (unitModel.Torso.FindFirstChild("Neck") ?? unitModel.Torso.FindFirstChild("Head")) as
-			| Motor6D
-			| undefined;
-		const Head = unitModel?.FindFirstChild("Head") as Character["Head"] | undefined;
-		if (!NeckMotor || !Head) return;
+// 		const unitViewport = UIService.createUnitViewport(selectedUnit_unitId);
+// 		this.handlePreview(unitViewport);
 
-		const neckDefaultC0 = NeckMotor.C0;
-		let targetC0 = neckDefaultC0;
+// 		this.previewTrash.Add(unitViewport, "Destroy");
 
-		const p = Make("Part", {
-			Anchored: true,
-			Parent: worldModel,
-			Size: Vector3.one,
-			Transparency: 0.5,
-		});
+// 		this.Log("onSelect - unit viewer populated");
+// 	}
 
-		const nosePart = Make("Part", {
-			Anchored: true,
-			Parent: worldModel,
-			Size: Vector3.one.mul(0.1),
-			Transparency: 0.5,
-			Color: Color3.fromRGB(33, 212, 158),
-		});
+// 	handlePreview(unitViewport: ViewportFrame) {
+// 		this.previewTrash.Cleanup();
 
-		const vpPos = unitViewport.AbsolutePosition;
-		const vpSize = unitViewport.AbsoluteSize;
+// 		const viewportCamera = unitViewport.CurrentCamera!;
+// 		const worldModel = unitViewport.FindFirstChildOfClass("WorldModel")!;
+// 		viewportCamera.FieldOfView = 90;
+// 		unitViewport.Parent = this.getUnitViewer().Preview;
 
-		let altRelativeX = 0;
-		let altRelativeY = 0;
+// 		const unitModel = worldModel.FindFirstChildOfClass("Model") as Character;
+// 		const NeckMotor = (unitModel.Torso.FindFirstChild("Neck") ?? unitModel.Torso.FindFirstChild("Head")) as
+// 			| Motor6D
+// 			| undefined;
+// 		const Head = unitModel?.FindFirstChild("Head") as Character["Head"] | undefined;
+// 		if (!NeckMotor || !Head) return;
 
-		const mousePosEvent = utilities.mousePosChanged.Connect((mousePos) => {
-			altRelativeX = math.clamp(mousePos.X - vpPos.X, 0, vpSize.X);
-			altRelativeY = math.clamp(mousePos.Y - vpPos.Y, 0, vpSize.Y);
-		});
+// 		const neckDefaultC0 = NeckMotor.C0;
+// 		let targetC0 = neckDefaultC0;
 
-		const renderSteppedEvent = RunService.RenderStepped.Connect((dt) => {
-			// nose click
+// 		const p = Make("Part", {
+// 			Anchored: true,
+// 			Parent: worldModel,
+// 			Size: Vector3.one,
+// 			Transparency: 0.5,
+// 		});
 
-			// pretty much just get teh cframe of the head and shift it forward (look vector) by the size ? of the head
+// 		const nosePart = Make("Part", {
+// 			Anchored: true,
+// 			Parent: worldModel,
+// 			Size: Vector3.one.mul(0.1),
+// 			Transparency: 0.5,
+// 			Color: Color3.fromRGB(33, 212, 158),
+// 		});
 
-			const headCFrame = Head.CFrame;
-			const headSize = Head.Size;
-			const noseCFrame = headCFrame.mul(new CFrame(0, 0, -(headSize.Z / 2 + nosePart.Size.Z)));
+// 		const vpPos = unitViewport.AbsolutePosition;
+// 		const vpSize = unitViewport.AbsoluteSize;
 
-			nosePart.CFrame = noseCFrame;
+// 		let altRelativeX = 0;
+// 		let altRelativeY = 0;
 
-			const mouseWorldRay: Ray = viewportCamera.ViewportPointToRay(altRelativeX, altRelativeY, 5);
+// 		const mousePosEvent = utilities.mousePosChanged.Connect((mousePos) => {
+// 			altRelativeX = math.clamp(mousePos.X - vpPos.X, 0, vpSize.X);
+// 			altRelativeY = math.clamp(mousePos.Y - vpPos.Y, 0, vpSize.Y);
+// 		});
 
-			const raycastParams = new RaycastParams();
-			raycastParams.FilterDescendantsInstances = [worldModel];
-			raycastParams.FilterType = Enum.RaycastFilterType.Include;
-			const raycastResult = worldModel.Raycast(
-				mouseWorldRay.Origin,
-				mouseWorldRay.Direction.mul(100),
-				raycastParams,
-			);
+// 		const renderSteppedEvent = RunService.RenderStepped.Connect((dt) => {
+// 			// nose click
 
-			p.Position = raycastResult?.Position ?? mouseWorldRay.Origin.add(mouseWorldRay.Direction.mul(1));
-			// if (raycastResult) {
+// 			// pretty much just get teh cframe of the head and shift it forward (look vector) by the size ? of the head
 
-			// }
-			// this.Log("raycastResult {}", raycastResult);
+// 			const headCFrame = Head.CFrame;
+// 			const headSize = Head.Size;
+// 			const noseCFrame = headCFrame.mul(new CFrame(0, 0, -(headSize.Z / 2 + nosePart.Size.Z)));
 
-			let normalizedX: number = (altRelativeX / vpSize.X) * 2 - 1;
-			let normalizedY: number = (altRelativeY / vpSize.Y) * 2 - 1;
+// 			nosePart.CFrame = noseCFrame;
 
-			// relative * 2 just turns it from 0-1 to 0-2 and we subtract to make it -1 to 1
+// 			const mouseWorldRay: Ray = viewportCamera.ViewportPointToRay(altRelativeX, altRelativeY, 5);
 
-			/**
-			 * (-1,-1) ----------- (1,-1)
-				|                   |
-				|        (0,0)      |
-				|         •         |
-				|                   |
-				(-1,1) ------------ (1,1)
-				
-				little mental reminder
-			*/
+// 			const raycastParams = new RaycastParams();
+// 			raycastParams.FilterDescendantsInstances = [worldModel];
+// 			raycastParams.FilterType = Enum.RaycastFilterType.Include;
+// 			const raycastResult = worldModel.Raycast(
+// 				mouseWorldRay.Origin,
+// 				mouseWorldRay.Direction.mul(100),
+// 				raycastParams,
+// 			);
 
-			// if (math.abs(normalizedX) <= 0.25) {
-			// 	normalizedX = 0;
-			// }
+// 			p.Position = raycastResult?.Position ?? mouseWorldRay.Origin.add(mouseWorldRay.Direction.mul(1));
+// 			// if (raycastResult) {
 
-			// if (math.abs(normalizedY) <= 0.25) {
-			// 	normalizedY = 0;
-			// }
+// 			// }
+// 			// this.Log("raycastResult {}", raycastResult);
 
-			this.Log("normalizedX {} normalizedY {}", normalizedX, normalizedY);
+// 			let normalizedX: number = (altRelativeX / vpSize.X) * 2 - 1;
+// 			let normalizedY: number = (altRelativeY / vpSize.Y) * 2 - 1;
 
-			// if (math.abs(normalizedX) < 0.2 || math.abs(normalizedY) < 0.2) {
-			// 	// ignore this area
-			// }
+// 			// relative * 2 just turns it from 0-1 to 0-2 and we subtract to make it -1 to 1
 
-			const pitch: number = normalizedY * math.rad(45);
-			const yaw: number = math.clamp(normalizedX * normalizedY * math.rad(45), -math.rad(20), math.rad(20));
-			const roll: number = normalizedX * math.rad(45);
+// 			/**
+// 			 * (-1,-1) ----------- (1,-1)
+// 				|                   |
+// 				|        (0,0)      |
+// 				|         •         |
+// 				|                   |
+// 				(-1,1) ------------ (1,1)
 
-			targetC0 = neckDefaultC0.mul(CFrame.Angles(pitch, yaw, roll));
+// 				little mental reminder
+// 			*/
 
-			NeckMotor.C0 = NeckMotor.C0.Lerp(targetC0, 1 - math.exp(-8 * dt));
-		});
+// 			// if (math.abs(normalizedX) <= 0.25) {
+// 			// 	normalizedX = 0;
+// 			// }
 
-		this.previewTrash.Add(mousePosEvent, "Disconnect");
-		this.previewTrash.Add(renderSteppedEvent, "Disconnect");
-	}
+// 			// if (math.abs(normalizedY) <= 0.25) {
+// 			// 	normalizedY = 0;
+// 			// }
 
-	protected onClose(): void {
-		this.Log("onClose - closing unit viewer");
-		this.previewTrash.Cleanup();
-	}
-}
+// 			this.Log("normalizedX {} normalizedY {}", normalizedX, normalizedY);
 
-(async () => {
-	const UnitDisplayUI = await UIService.getUI<UnitsDisplayUI>("UnitsDisplayUI");
+// 			// if (math.abs(normalizedX) < 0.2 || math.abs(normalizedY) < 0.2) {
+// 			// 	// ignore this area
+// 			// }
 
-	const Menu = new unitListManager(UnitDisplayUI, "Units");
-	registerMenu(Menu);
-})();
+// 			const pitch: number = normalizedY * math.rad(45);
+// 			const yaw: number = math.clamp(normalizedX * normalizedY * math.rad(45), -math.rad(20), math.rad(20));
+// 			const roll: number = normalizedX * math.rad(45);
+
+// 			targetC0 = neckDefaultC0.mul(CFrame.Angles(pitch, yaw, roll));
+
+// 			NeckMotor.C0 = NeckMotor.C0.Lerp(targetC0, 1 - math.exp(-8 * dt));
+// 		});
+
+// 		this.previewTrash.Add(mousePosEvent, "Disconnect");
+// 		this.previewTrash.Add(renderSteppedEvent, "Disconnect");
+// 	}
+
+// 	protected onClose(): void {
+// 		this.Log("onClose - closing unit viewer");
+// 		this.previewTrash.Cleanup();
+// 	}
+// }
+
+// (async () => {
+// 	const UnitDisplayUI = await UIService.getUI<UnitsDisplayUI>("UnitsDisplayUI");
+
+// 	const Menu = new unitListManager(UnitDisplayUI, "Units");
+// 	registerMenu(Menu);
+// })();

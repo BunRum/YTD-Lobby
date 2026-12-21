@@ -1,3 +1,5 @@
-import { YuriApi } from "@yuri/universal";
+	import { YuriClientCore } from "@yuri/universal/out/initializeClient";
 
-YuriApi.Core.Client.Initialize();
+print("Main client script starting...");
+YuriClientCore.Initialize();
+print("Main client script initialized");

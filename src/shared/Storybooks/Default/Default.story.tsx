@@ -1,12 +1,8 @@
-import ReactRoblox from "@rbxts/react-roblox/src";
-import React from "@rbxts/react/src";
-import { CreateReactStory } from "@rbxts/ui-labs/src";
-import { CreateQuickButtons } from "../../UI/Components/quickButtons";
-import { InfoDock } from "../../UI/Components/infoDock";
-import { TitleMenuStyled } from "../../UI/Menus/titleMenu";
-import { UIController, UIControllerAlt } from "shared/UI/UIController";
-import { ItemMenu } from "shared/UI/Menus/itemMenu";
-import { StateRequest } from "shared/UI/UIController/types";
+import ReactRoblox from "@rbxts/react-roblox";
+import React from "@rbxts/react";
+import { CreateReactStory } from "@rbxts/ui-labs";
+import { InfoDock } from "../../UI/React/Components/infoDock";
+import { UIControllerAlt } from "shared/UI/React/UIController";
 
 const story = CreateReactStory(
 	{

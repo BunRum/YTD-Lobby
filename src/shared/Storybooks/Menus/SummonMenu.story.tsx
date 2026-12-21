@@ -1,26 +1,26 @@
-import ReactRoblox from "@rbxts/react-roblox/src";
-import React from "@rbxts/react/src";
-import { CreateReactStory } from "@rbxts/ui-labs/src";
-import { StateRequest } from "shared/UI/UIController/types";
-import { SummonMenu } from "shared/UI/Menus/summonMenu";
+// import ReactRoblox from "@rbxts/react-roblox";
+// import React from "@rbxts/react";
+// import { CreateReactStory } from "@rbxts/ui-labs";
+// import { StateRequest } from "shared/UI/React/UIController/types";
+// import { SummonMenu } from "shared/UI/React/Menus/summonMenu";
 
-const story = CreateReactStory(
-	{
-		react: React,
-		reactRoblox: ReactRoblox,
-		controls: {
-			unitId: 0,
-		},
-	},
-	(props) => {
-		const component = (
-			<>
-				<SummonMenu stateRequest={StateRequest.Open} Close={() => {}} />
-			</>
-		);
+// const story = CreateReactStory(
+// 	{
+// 		react: React,
+// 		reactRoblox: ReactRoblox,
+// 		controls: {
+// 			unitId: 0,
+// 		},
+// 	},
+// 	(props) => {
+// 		const component = (
+// 			<>
+// 				<SummonMenu stateRequest={StateRequest.Open} Close={() => {}} />
+// 			</>
+// 		);
 
-		return component;
-	},
-);
+// 		return component;
+// 	},
+// );
 
-export = story;
+// export = story;

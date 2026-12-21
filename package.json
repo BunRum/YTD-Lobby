@@ -5,16 +5,16 @@
 	"main": "index.js",
 	"scripts": {
 		"build": "rbxtsc --sourcemap --verbose",
-		"watch": "rbxtsc -w --sourcemap --verbose",
+		"watch": "rbxtsc -w --verbose",
 		"ioserve": "npx io-serve",
 		"serve": "rojo serve --port 4000",
 		"all": "npm-run-all --parallel watch serve"
 	},
 	"devDependencies": {
-		"@radomiej/roblox-ts": "3.1.0-beta.4",
-		"@rbxts/compiler-types": "npm:@radomiej/compiler-types@^3.1.0-types.beta.3",
-		"@rbxts/services": "^1.6.0",
-		"@rbxts/types": "^1.0.896",
+		"@rbxts/compiler-types": "3.0.0-types.0",
+		"roblox-ts": "^3.0.0",
+		"@rbxts/services": "latest",
+		"@rbxts/types": "latest",
 		"io-serve": "1.1.2",
 		"typescript": "^5.9.3"
 	},
@@ -46,6 +46,7 @@
 		"@rbxts/viewportmodel": "^1.0.2",
 		"@rbxts/zest": "^0.1.0",
 		"@rbxts/zirconium": "latest",
+		"@rbxts/zone-plus": "^3.2.0",
 		"@yuri/universal": "workspace:*",
 		"@yuri/zircon": "workspace:*",
 		"npm-run-all": "^4.1.5",

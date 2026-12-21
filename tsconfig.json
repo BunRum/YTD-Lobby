@@ -22,6 +22,7 @@
 
 		"paths": {
 			"*": ["./src/*"],
+			"shared/*": ["./src/shared/*"],
 			"@rbxts/*": ["./node_modules/@rbxts/*"],
 			"@yuri/universal": ["./node_modules/@yuri/universal"],
 			"@yuri/zircon": ["./node_modules/@yuri/zircon"],

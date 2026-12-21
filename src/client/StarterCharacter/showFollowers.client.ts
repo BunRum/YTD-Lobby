@@ -51,14 +51,14 @@ RunService.PreSimulation.Connect((dt) => {
 	}
 });
 
-const showFollowers = async () => {
+const showFollowers = () => {
 	const playerData = saveService.Client().getData();
 	if (playerData) {
 		const equippedUnits = playerData.EquippedTeam.mapFiltered(
 			(U) => playerData.Units.find((U2) => U === U2.uniqueId) as UnitSaveDataType,
 		);
 		equippedUnits.forEach((Unit) => {
-			const unitCharacter = unitService.getUnitModel(Unit.unitId);
+			const unitCharacter = unitService.createUnitCharacter(Unit.unitId);
 			if (unitCharacter) {
 				unitCharacter.setParent(Workspace);
 				unitCharacter.setCollisionGroup("humanoid");

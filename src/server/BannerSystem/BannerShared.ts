@@ -1,12 +1,15 @@
 import { DataStoreService } from "@rbxts/services";
 
+export type ActiveBanner = BannerType & {
+	startsAt: number;
+	endsAt: number;
+};
+
 export type GlobalData = {
-	Banners: BannerType[];
+	Banners: ActiveBanner[];
 	writerJobId: string;
 	expiresAt: number;
 };
-
-
 
 export const BANNER_STORE = DataStoreService.GetDataStore("GlobalBannerV1");
 export const BANNER_KEY = "SyncServers";
